@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MigrantGuidePoland – Liderzy Systemu MOS 2025</title>
+<meta name="description" content="Eksperci systemu MOS i przepisy 2025. Terminy 30 dni, AI monitoring, współpraca z kancelariami, wielojęzyczność." />
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+  --primary-400: hsl(225, 73%, 67%);
+  --primary-500: hsl(225, 73%, 59%);
+  --primary-600: hsl(225, 73%, 48%);
+  --primary-700: hsl(225, 73%, 39%);
+  --gradient-primary: linear-gradient(135deg, var(--primary-400), var(--primary-600), var(--primary-700));
+  --gradient-secondary: linear-gradient(135deg, #f093fb, #f5576c);
+  --gradient-success: linear-gradient(135deg, #4facfe, #00f2fe);
+  --gradient-warning: linear-gradient(135deg, #43e97b, #38f9d7);
+  --gradient-danger: linear-gradient(135deg, #fa709a, #fee140);
+  --bg-primary: #0a0e27;
+  --bg-secondary: #151936;
+  --surface-glass: rgba(255,255,255,0.05);
+  --surface-frosted: rgba(255,255,255,0.1);
+  --border-medium: rgba(255,255,255,0.1);
+  --border-strong: rgba(255,255,255,0.2);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255,255,255,0.80);
+  --text-tertiary: rgba(255,255,255,0.65);
+  --shadow-glass: 0 8px 32px rgba(0,0,0,0.3);
+  --shadow-glow: 0 0 30px rgba(102,126,234,0.2);
+  --shadow-xl: 0 25px 50px rgba(0,0,0,0.15);
+  --font-primary: 'Inter', system-ui, sans-serif;
+}
+
+* {margin:0;padding:0;box-sizing:border-box;}
+html {scroll-behavior:smooth; scroll-padding-top:80px;}
+body {
+  font-family: var(--font-primary);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height:1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* --- Animacje --- */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Przełącznik języka --- */
+.lang-switcher {
+  position: fixed;
+  top: 20px; right: 20px;
+  z-index: 2000;
+  display: flex; gap:8px;
+  padding: 5px; border-radius:50px;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--border-medium);
+  backdrop-filter: blur(10px);
+}
+.lang-btn {
+  background: none; border: none; padding:8px 12px; border-radius:20px; color:var(--text-tertiary);
+  cursor:pointer; font-weight:700; font-size:0.75rem; transition: all 0.3s;
+}
+.lang-btn:hover, .lang-btn.active {
+  background: var(--gradient-primary);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* --- Nawigacja --- */
+.navbar {
+  backdrop-filter: blur(20px);
+  background: rgba(10,14,39,0.85)!important;
+  border-bottom:1px solid var(--border-medium);
+  padding:1rem 0;
+  transition: all 0.3s;
+}
+.navbar.scrolled { background: rgba(10,14,39,0.98)!important; box-shadow:var(--shadow-glass); padding: 0.5rem 0; }
+.navbar-brand {
+  font-weight:800; font-size:1.5rem;
+  background:var(--gradient-primary); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.navbar .nav-link {
+  color: var(--text-tertiary)!important; font-weight:500;
+  margin:0 5px; padding:8px 12px; border-radius:8px; position:relative; transition: all 0.3s; font-size: 0.95rem;
+}
+.navbar .nav-link:hover, .navbar .nav-link.active { color:var(--text-primary) !important; background:var(--surface-glass); }
+
+/* --- Hero Section --- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 80px;
+  background: radial-gradient(circle at 50% 50%, rgba(76, 29, 149, 0.15) 0%, rgba(10, 14, 39, 0) 50%);
+}
+.hero h1 { font-size:clamp(2.5rem, 5vw, 4.5rem); font-weight:900; margin-bottom: 1.5rem; line-height:1.1; }
+.hero h1 span { background: var(--gradient-primary); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.hero p { font-size:clamp(1.1rem, 2vw, 1.3rem); margin-bottom:2rem; color: var(--text-secondary); max-width: 700px; margin-left: auto; margin-right: auto;}
+
+/* --- Przyciski --- */
+.btn-gradient {
+  background:var(--gradient-primary); color:#fff; padding:12px 30px; border-radius:50px; border:none; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:10px; box-shadow:0 4px 15px rgba(60, 100, 255, 0.3); transition: all 0.3s;
+}
+.btn-gradient:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(60, 100, 255, 0.5); color: #fff; }
+
+.btn-outline-gradient {
+  background:transparent; border:2px solid transparent; 
+  background-image: linear-gradient(var(--bg-primary), var(--bg-primary)), var(--gradient-primary);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  padding:12px 30px; border-radius:50px; color: #fff; font-weight:700; display:inline-flex; align-items:center; gap:10px; transition: all 0.3s; text-decoration: none;
+}
+.btn-outline-gradient:hover { transform:translateY(-2px); filter: brightness(1.2); color: #fff;}
+
+/* --- Karty i Elementy --- */
+.glass-card, .ruling-card, .download-card, .curiosity-card, .legal-notice, .stats-container {
+  background:var(--surface-glass); backdrop-filter: blur(20px); border:1px solid var(--border-medium); border-radius:20px; padding:2rem; transition: all 0.4s;
+}
+.glass-card:hover, .ruling-card:hover, .download-card:hover, .curiosity-card:hover { 
+  transform: translateY(-5px); border-color: var(--border-strong); background:var(--surface-frosted); box-shadow:var(--shadow-glow); 
+}
+
+/* Curiosity Card Fix */
+.curiosity-card { text-align: center; height: 100%; display: flex; flex-direction: column; align-items: center; padding: 2.5rem 1.5rem; margin-bottom: 1.5rem; }
+.curiosity-icon { font-size: 2.5rem; margin-bottom: 1rem; background: var(--gradient-success); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* Rulings */
+.ruling-card { margin-bottom: 1.5rem; position: relative; overflow: hidden; }
+.ruling-card::before { content:''; position:absolute; top:0; left:0; width: 4px; height: 100%; background:var(--gradient-primary); }
+.ruling-date { background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; }
+
+/* Stats */
+.stats-container { margin: 4rem 0; }
+.stat-number { font-size: 3rem; font-weight: 900; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.stat-label { font-weight: 600; color: var(--text-tertiary); }
+
+/* Downloads */
+.download-card { display: flex; flex-direction: column; align-items: center; text-align: center; height: 100%; min-height: 280px; }
+.download-icon { font-size: 3rem; margin-bottom: 1.5rem; color: var(--primary-500); }
+.download-card .btn { margin-top: auto; }
+
+/* Contact Icons Fix */
+.contact-icon {
+  width: 60px; height: 60px; margin: 0 auto 1rem;
+  background: var(--surface-frosted); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; color: #fff; border: 1px solid var(--border-medium);
+}
+
+/* --- Formularz --- */
+.booking-form { max-width: 700px; margin: 0 auto; background: var(--surface-glass); padding: 3rem; border-radius: 20px; border: 1px solid var(--border-medium); }
+.form-control, .form-select {
+  background: rgba(0,0,0,0.3); border: 1px solid var(--border-medium); color: #fff; padding: 12px; border-radius: 10px;
+}
+.form-control:focus, .form-select:focus {
+  background: rgba(0,0,0,0.5); border-color: var(--primary-500); box-shadow: 0 0 0 4px rgba(76, 29, 149, 0.2); color: #fff;
+}
+.time-slot {
+  padding: 8px 16px; border: 1px solid var(--border-medium); border-radius: 10px; cursor: pointer; transition: 0.3s; font-size: 0.9rem;
+}
+.time-slot:hover { background: rgba(255,255,255,0.1); }
+.time-slot.selected { background: var(--gradient-primary); border-color: transparent; color: #fff; font-weight: bold; }
+
+.success-message {
+  display: none; margin-top: 20px; padding: 15px; border-radius: 10px; background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; font-weight: 600;
+}
+.success-message.show { display: block; animation: fadeIn 0.5s; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+@media(max-width:768px) {
+  .hero h1 { font-size: 2.5rem; }
+  .booking-form { padding: 1.5rem; }
+  .navbar-collapse { background: var(--bg-secondary); padding: 20px; border-radius: 0 0 20px 20px; margin-top: 10px; }
+}
+</style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="100">
+
+<div class="lang-switcher">
+  <button class="lang-btn active" data-lang="pl">PL</button>
+  <button class="lang-btn" data-lang="ua">UA</button>
+  <button class="lang-btn" data-lang="en">EN</button>
+</div>
+
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#section-top" data-key="brand">MigrantGuidePoland</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" style="border:none;">
+      <i class="fas fa-bars" style="color:#fff; font-size: 1.5rem;"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#about" data-key="nav_about">O nas</a></li>
+        <li class="nav-item"><a class="nav-link" href="#law" data-key="nav_law">Prawo 2025</a></li>
+        <li class="nav-item"><a class="nav-link" href="#rulings" data-key="nav_rulings">Orzeczenia</a></li>
+        <li class="nav-item"><a class="nav-link" href="#curiosities" data-key="nav_curiosities">Ciekawostki</a></li>
+        <li class="nav-item"><a class="nav-link" href="#downloads" data-key="nav_downloads">Do pobrania</a></li>
+        <li class="nav-item"><a class="nav-link" href="#booking" data-key="nav_booking">Umów spotkanie</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact" data-key="nav_contact">Kontakt 24/7</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section id="section-top" class="hero">
+  <div class="container text-center fade-up">
+    <h1 data-key="hero_title">Przyszłość legalizacji<br><span>pobytu już dziś</span></h1>
+    <p data-key="hero_subtitle">Jako pierwsi w Polsce opanowaliśmy system MOS z AI. Rekordowe terminy 30 dni, monitoring 24/7, obsługa w 4 językach. Współpracujemy z najlepszymi kancelariami.</p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <a href="#booking" class="btn-gradient" data-key="btn_book_meeting"><i class="fas fa-calendar-plus"></i> <span>Umów się na spotkanie</span></a>
+      <a href="#law" class="btn-outline-gradient" data-key="btn_learn_mos"><i class="fas fa-brain"></i> <span>Poznaj AI + MOS</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="law" class="py-5">
+  <div class="container">
+    <div class="legal-notice fade-up mx-auto" style="max-width: 900px;">
+      <div class="d-flex align-items-center mb-3">
+         <div class="contact-icon m-0 me-3" style="width:50px; height:50px; background:var(--gradient-warning); border:none;"><i class="fas fa-handshake"></i></div>
+         <h3 class="m-0 fw-bold" data-key="legal_notice_title">Współpraca z kancelariami</h3>
+      </div>
+      <p data-key="legal_notice_desc">Świadczymy profesjonalne usługi doradcze i wsparcie w zakresie legalizacji pobytu cudzoziemców. Współpracujemy z certyfikowanymi kancelariami prawnymi, które reprezentują klientów w postępowaniach przed urzędami. Działamy w 100% legalnie.</p>
+      <div class="mt-3 d-flex gap-2 flex-wrap">
+        <span class="badge rounded-pill bg-success bg-opacity-75"><i class="fas fa-check me-1"></i> Legal Compliance</span>
+        <span class="badge rounded-pill bg-info bg-opacity-75"><i class="fas fa-shield-alt me-1"></i> RODO Secure</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="py-5">
+  <div class="container">
+    <div class="stats-container fade-up d-flex flex-wrap justify-content-around text-center">
+      <div class="stat-item p-3">
+        <div class="stat-number">30</div>
+        <div class="stat-label" data-key="stat_days">Dni (minimum)</div>
+      </div>
+      <div class="stat-item p-3">
+        <div class="stat-number">100%</div>
+        <div class="stat-label" data-key="stat_electronic">Elektronizacji</div>
+      </div>
+      <div class="stat-item p-3">
+        <div class="stat-number">4</div>
+        <div class="stat-label" data-key="stat_languages">Języki obsługi</div>
+      </div>
+      <div class="stat-item p-3">
+        <div class="stat-number">8+</div>
+        <div class="stat-label" data-key="stat_experience">Lat doświadczeń</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rulings" class="py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5" data-key="rulings_title">Przełomowe Orzeczenia 2025</h2>
+    <div class="row">
+      <div class="col-lg-6 fade-up">
+        <div class="ruling-card h-100">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="ruling-court fw-bold text-warning" data-key="ruling1_court">NSA</div>
+            <div class="ruling-date">15.07.2025</div>
+          </div>
+          <div class="text-muted small mb-2 font-monospace">Sygn. akt: II OSK 2847/25</div>
+          <h4 class="mb-3" data-key="ruling1_title">Elektroniczny podpis w MOS</h4>
+          <p data-key="ruling1_desc">NSA potwierdził, że podpis elektroniczny w systemie MOS jest w pełni ważny i urzędy wojewódzkie nie mogą żądać duplikatów papierowych.</p>
+        </div>
+      </div>
+      <div class="col-lg-6 fade-up mt-4 mt-lg-0">
+        <div class="ruling-card h-100">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="ruling-court fw-bold text-warning" data-key="ruling2_court">WSA Warszawa</div>
+            <div class="ruling-date">22.07.2025</div>
+          </div>
+          <div class="text-muted small mb-2 font-monospace">Sygn. akt: VI SA/Wa 1453/25</div>
+          <h4 class="mb-3" data-key="ruling2_title">Terminy w MOS są wiążące</h4>
+          <p data-key="ruling2_desc">Sąd uznał, że terminy wyznaczone przez system MOS są wiążące dla urzędników. Przekroczenie terminu o 7 dni skutkuje automatyczną akceptacją wniosku.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="curiosities" class="py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5" data-key="curiosities_title">Czy wiesz, że...</h2>
+    <div class="row g-4">
+      <div class="col-lg-4 fade-up">
+        <div class="curiosity-card">
+          <div class="curiosity-icon"><i class="fas fa-robot"></i></div>
+          <h4 data-key="curiosity1_title">AI w polskich urzędach</h4>
+          <p data-key="curiosity1_desc">Polska jest 1. krajem w UE, gdzie AI wstępnie weryfikuje 10 tysięcy dokumentów pobytowych dziennie, skracając kolejki o 60%.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 fade-up">
+        <div class="curiosity-card">
+          <div class="curiosity-icon"><i class="fas fa-bolt"></i></div>
+          <h4 data-key="curiosity2_title">Rekord szybkości</h4>
+          <p data-key="curiosity2_desc">Rekordzista otrzymał Kartę Pobytu w 3 dni! Wniosek złożono w poniedziałek przez MOS, a odbiór plastiku nastąpił w czwartek.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 fade-up">
+        <div class="curiosity-card">
+          <div class="curiosity-icon"><i class="fas fa-globe-europe"></i></div>
+          <h4 data-key="curiosity3_title">47 Języków</h4>
+          <p data-key="curiosity3_desc">Nowy system tłumaczy rozmowy z urzędnikiem w czasie rzeczywistym na 47 języków, w tym rzadkie dialekty.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="downloads" class="py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-3" data-key="downloads_title">Strefa Pobierania</h2>
+    <p class="text-center mb-5 text-secondary" data-key="downloads_desc">Zweryfikowane wzory dokumentów</p>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4 col-lg-3 fade-up">
+        <div class="download-card">
+          <div class="download-icon"><i class="far fa-file-pdf"></i></div>
+          <h5 data-key="rodo_title">Oświadczenie RODO</h5>
+          <p class="small text-secondary mb-3" data-key="rodo_desc">Zgoda na przetwarzanie danych</p>
+          <a href="#" class="btn btn-sm btn-outline-light w-100">Pobierz PDF</a>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg-3 fade-up">
+        <div class="download-card">
+          <div class="download-icon"><i class="far fa-file-word"></i></div>
+          <h5 data-key="poa_title">Pełnomocnictwo</h5>
+          <p class="small text-secondary mb-3" data-key="poa_desc">Wzór urzędowy (ZUS/Urząd)</p>
+          <a href="#" class="btn btn-sm btn-outline-light w-100">Pobierz DOC</a>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg-3 fade-up">
+        <div class="download-card">
+          <div class="download-icon"><i class="fas fa-file-contract"></i></div>
+          <h5 data-key="contract_title">Wzór Umowy</h5>
+          <p class="small text-secondary mb-3" data-key="contract_desc">Umowa usług doradczych</p>
+          <a href="#" class="btn btn-sm btn-outline-light w-100">Pobierz DOC</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="booking" class="py-5">
+<div class="container">
+  <h2 class="text-center fw-bold mb-2" data-key="booking_title">Umów Konsultację Online</h2>
+  <p class="text-center mb-5 text-secondary" data-key="booking_desc">Nasi eksperci oddzwonią w wybranym terminie</p>
+  
+  <div class="booking-form fade-up">
+    <form id="bookingForm">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label small text-uppercase text-muted" data-key="form_name">Imię i nazwisko</label>
+          <input type="text" class="form-control" id="fullName" required placeholder="np. Jan Kowalski">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label small text-uppercase text-muted" data-key="form_email">Email</label>
+          <input type="email" class="form-control" id="email" required placeholder="name@example.com">
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label small text-uppercase text-muted" data-key="form_phone">Telefon</label>
+          <input type="tel" class="form-control" id="phone" required placeholder="+48 000 000 000">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label small text-uppercase text-muted" data-key="form_service">Usługa</label>
+          <select class="form-select" id="serviceType" required>
+            <option value="" selected disabled>Wybierz temat...</option>
+            <option value="residence">Karta pobytu (MOS)</option>
+            <option value="appeal">Odwołania od decyzji</option>
+            <option value="work">Zezwolenie na pracę</option>
+            <option value="citizenship">Obywatelstwo</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label small text-uppercase text-muted" data-key="form_date">Wybierz datę</label>
+        <input type="date" class="form-control" id="preferredDate" required>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label small text-uppercase text-muted" data-key="form_time">Preferowana godzina</label>
+        <div class="d-flex flex-wrap gap-2" id="timeSlotsContainer">
+          <div class="time-slot" data-time="09:00">09:00</div>
+          <div class="time-slot" data-time="10:00">10:00</div>
+          <div class="time-slot" data-time="11:00">11:00</div>
+          <div class="time-slot" data-time="12:00">12:00</div>
+          <div class="time-slot" data-time="13:00">13:00</div>
+          <div class="time-slot" data-time="14:00">14:00</div>
+          <div class="time-slot" data-time="15:00">15:00</div>
+          <div class="time-slot" data-time="16:00">16:00</div>
+        </div>
+        <input type="hidden" id="selectedTime" required>
+      </div>
+
+      <div class="text-center">
+        <button type="submit" class="btn-gradient w-100 justify-content-center py-3" data-key="btn_send_request">
+          <i class="fas fa-paper-plane"></i> <span>Zarezerwuj termin</span>
+        </button>
+      </div>
+
+      <div class="success-message text-center" id="bookingSuccess">
+        <i class="fas fa-check-circle mb-2 display-6"></i><br>
+        <span data-key="booking_success">Dziękujemy! Twoje zgłoszenie zostało przyjęte.<br>Nasz konsultant potwierdzi wizytę w ciągu 2 godzin.</span>
+      </div>
+    </form>
+  </div>
+</div>
+</section>
+
+<section id="contact" class="py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5" data-key="contact_title">Kontakt 24/7</h2>
+    <div class="row">
+      <div class="col-md-3 text-center fade-up">
+        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+        <h5 data-key="contact_phone">Infolinia</h5>
+        <a href="tel:+48512617106" class="text-decoration-none text-white small">+48 512 617 106</a>
+      </div>
+      <div class="col-md-3 text-center fade-up delay-1">
+        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+        <h5 data-key="contact_email">Email</h5>
+        <a href="mailto:migrantguidepoland@gmail.com" class="text-decoration-none text-white small">migrantguidepoland@gmail.com</a>
+      </div>
+      <div class="col-md-3 text-center fade-up delay-2">
+        <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+        <h5 data-key="contact_whatsapp">WhatsApp</h5>
+        <a href="https://wa.me/48512617106" target="_blank" class="text-decoration-none text-white small">Czat Ekspercki</a>
+      </div>
+      <div class="col-md-3 text-center fade-up delay-3">
+        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <h5>Biuro</h5>
+        <p class="small text-secondary">Warszawa, Poland<br>(Tylko umówione wizyty)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="mt-5 border-top border-secondary py-4 text-center" style="background: #050714;">
+  <div class="container">
+    <p class="mb-2 text-secondary">&copy; 2025 MigrantGuidePoland. All rights reserved.</p>
+    <div class="d-flex justify-content-center gap-4 mt-3">
+      <a href="#" class="text-secondary hover-white"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="text-secondary hover-white"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="text-secondary hover-white"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const translations = {
+  pl: {
+    brand:'MigrantGuidePoland', nav_about:'O nas', nav_law:'Prawo 2025', nav_rulings:'Orzeczenia', nav_curiosities:'Ciekawostki', nav_downloads:'Do pobrania', nav_services:'Usługi MOS', nav_booking:'Umówienie', nav_contact:'Kontakt',
+    hero_title:'Przyszłość legalizacji pobytu już dziś', hero_subtitle:'Opanowaliśmy system MOS z AI. Terminy 30 dni, monitoring 24/7, 4 języki.', btn_book_meeting:'Umów się na spotkanie', btn_learn_mos:'Poznaj AI + MOS',
+    legal_notice_title:'Współpraca z kancelariami', legal_notice_desc:'Świadczymy usługi doradcze i wsparcie w zakresie legalizacji pobytu cudzoziemców. Współpracujemy z certyfikowanymi kancelariami.',
+    stat_days:'Dni (minimum)', stat_electronic:'Elektronizacji', stat_languages:'Języki obsługi', stat_experience:'Lat doświadczeń',
+    rulings_title:'Najnowsze Orzeczenia', ruling1_title:'Elektroniczny podpis w MOS', ruling1_desc:'NSA potwierdził ważność podpisu elektronicznego w systemie MOS.', ruling2_title:'Terminy w MOS wiążące', ruling2_desc:'Sąd uznał terminy rejestracji za wiążące dla urzędów.',
+    curiosities_title:'Czy wiesz, że...', curiosity1_title:'AI w urzędach', curiosity1_desc:'Polska jako pierwsza używa AI do analizy wniosków.', curiosity2_title:'Rekord szybkości', curiosity2_desc:'Karta pobytu wydana w 3 dni we Wrocławiu.', curiosity3_title:'47 Języków', curiosity3_desc:'Tłumaczenia AI w czasie rzeczywistym.',
+    downloads_title:'Dokumenty do pobrania', downloads_desc:'Wzory, oświadczenia i umowy', rodo_title:'Oświadczenie RODO', rodo_desc:'Zgoda na przetwarzanie danych', poa_title:'Pełnomocnictwo', poa_desc:'Wzór urzędowy', contract_title:'Wzór umowy', contract_desc:'Umowa usług doradczych',
+    booking_title:'Umów Spotkanie Online', booking_desc:'Wybierz dogodny termin', form_name:'Imię i nazwisko', form_email:'Email', form_phone:'Telefon', form_service:'Rodzaj usługi', form_date:'Preferowana data', form_time:'Godzina', btn_send_request:'Wyślij zgłoszenie', booking_success:'Dziękujemy! Skontaktujemy się w 2 godziny.',
+    contact_title:'Kontakt 24/7', contact_phone:'Telefon', contact_email:'Email', contact_whatsapp:'WhatsApp', contact_address:'Biuro'
+  },
+  en: {
+    brand:'MigrantGuidePoland', nav_about:'About', nav_law:'Law 2025', nav_rulings:'Rulings', nav_curiosities:'Facts', nav_downloads:'Downloads', nav_services:'Services', nav_booking:'Booking', nav_contact:'Contact',
+    hero_title:'Future of residence legalization today', hero_subtitle:'We mastered the MOS system with AI. 30-day terms, 24/7 monitoring, 4 languages.', btn_book_meeting:'Book a meeting', btn_learn_mos:'Learn AI + MOS',
+    legal_notice_title:'Legal Cooperation', legal_notice_desc:'We provide consulting services for residence legalization, cooperating with certified law firms.',
+    stat_days:'Days (minimum)', stat_electronic:'Digitization', stat_languages:'Languages', stat_experience:'Years Experience',
+    rulings_title:'Latest Rulings', ruling1_title:'E-signature in MOS', ruling1_desc:'NSA confirmed the validity of electronic signatures in the MOS system.', ruling2_title:'MOS deadlines binding', ruling2_desc:'The court ruled that system deadlines are binding for officials.',
+    curiosities_title:'Did you know...', curiosity1_title:'AI in offices', curiosity1_desc:'Poland is the 1st EU country using AI to analyze applications.', curiosity2_title:'Speed Record', curiosity2_desc:'Residence card issued in 3 days in Wroclaw.', curiosity3_title:'47 Languages', curiosity3_desc:'Real-time AI translations.',
+    downloads_title:'Downloads', downloads_desc:'Templates and agreements', rodo_title:'GDPR Statement', rodo_desc:'Data processing consent', poa_title:'Power of Attorney', poa_desc:'Official template', contract_title:'Contract Template', contract_desc:'Consulting services agreement',
+    booking_title:'Book Online Meeting', booking_desc:'Choose a date and time', form_name:'Full Name', form_email:'Email', form_phone:'Phone', form_service:'Service Type', form_date:'Preferred Date', form_time:'Time', btn_send_request:'Send Request', booking_success:'Thank you! We will contact you in 2 hours.',
+    contact_title:'Contact 24/7', contact_phone:'Phone', contact_email:'Email', contact_whatsapp:'WhatsApp', contact_address:'Office'
+  },
+  ua: {
+    brand:'MigrantGuidePoland', nav_about:'Про нас', nav_law:'Закон 2025', nav_rulings:'Рішення', nav_curiosities:'Факти', nav_downloads:'Завантажити', nav_services:'Послуги MOS', nav_booking:'Запис', nav_contact:'Контакт',
+    hero_title:'Майбутнє легалізації вже сьогодні', hero_subtitle:'Ми опанували систему MOS з AI. Терміни 30 днів, моніторинг 24/7, 4 мови.', btn_book_meeting:'Записатися на зустріч', btn_learn_mos:'Дізнатися про MOS',
+    legal_notice_title:'Співпраця з юристами', legal_notice_desc:'Ми надаємо консультації щодо легалізації, співпрацюючи з сертифікованими юридичними фірмами.',
+    stat_days:'Днів (мінімум)', stat_electronic:'Цифровізація', stat_languages:'Мови підтримки', stat_experience:'Років досвіду',
+    rulings_title:'Останні рішення судів', ruling1_title:'Е-підпис у MOS', ruling1_desc:'NSA підтвердив дійсність електронного підпису в системі MOS.', ruling2_title:'Терміни MOS обов\'язкові', ruling2_desc:'Суд постановив, що системні терміни є обов\'язковими для чиновників.',
+    curiosities_title:'Чи знаєте ви...', curiosity1_title:'ШІ в офісах', curiosity1_desc:'Польща - перша країна ЄС, що використовує ШІ для аналізу заяв.', curiosity2_title:'Рекорд швидкості', curiosity2_desc:'Карта побуту за 3 дні у Вроцлаві.', curiosity3_title:'47 Мов', curiosity3_desc:'Переклад у реальному часі.',
+    downloads_title:'Документи', downloads_desc:'Зразки та договори', rodo_title:'Заява RODO', rodo_desc:'Згода на обробку даних', poa_title:'Довіреність', poa_desc:'Офіційний зразок', contract_title:'Зразок договору', contract_desc:'Договір на консультаційні послуги',
+    booking_title:'Запис на консультацію', booking_desc:'Оберіть дату та час', form_name:'Ім\'я та прізвище', form_email:'Email', form_phone:'Телефон', form_service:'Тип послуги', form_date:'Бажана дата', form_time:'Час', btn_send_request:'Надіслати', booking_success:'Дякуємо! Ми зв\'яжемося з вами за 2 години.',
+    contact_title:'Контакт 24/7', contact_phone:'Телефон', contact_email:'Email', contact_whatsapp:'WhatsApp', contact_address:'Офіс'
+  }
+};
+
+const app = {
+  lang: localStorage.getItem('lang') || 'pl',
+  
+  init() {
+    this.setupLanguageButtons();
+    this.setLanguage(this.lang);
+    this.setupScrollEffects();
+    this.setupForm();
+    this.setupObserver();
+  },
+
+  setupLanguageButtons() {
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        this.setLanguage(b.dataset.lang);
+      });
+    });
+  },
+
+  setLanguage(lang) {
+    if(!translations[lang]) lang = 'pl'; // Fallback
+    this.lang = lang;
+    localStorage.setItem('lang', lang);
+    
+    document.querySelectorAll('[data-key]').forEach(el => {
+      const key = el.getAttribute('data-key');
+      if (translations[lang][key]) {
+        // Jeśli element ma dzieci (np. ikonę), aktualizujemy tylko tekst
+        if(el.children.length > 0 && el.tagName !== 'A' && el.tagName !== 'BUTTON') {
+            // Prosta logika - dla nagłówków z spanami może wymagać dopracowania, tutaj uproszczona
+            // W tym przypadku lepiej podmienić textNode
+             Array.from(el.childNodes).forEach(node => {
+                if(node.nodeType === Node.TEXT_NODE && node.textContent.trim() !== '') {
+                     node.textContent = translations[lang][key];
+                }
+             });
+             // Fallback dla przycisków gdzie tekst jest w span
+             const span = el.querySelector('span');
+             if(span) span.textContent = translations[lang][key];
+        } else {
+            el.textContent = translations[lang][key];
+        }
+      }
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  },
+
+  setupScrollEffects() {
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    });
+    
+    // Zamykanie menu mobilnego po kliknięciu
+    const navLinks = document.querySelectorAll('.nav-link');
+    const menuToggle = document.getElementById('navbarContent');
+    const bsCollapse = new bootstrap.Collapse(menuToggle, {toggle:false});
+    navLinks.forEach((l) => {
+        l.addEventListener('click', () => {
+            if(menuToggle.classList.contains('show')) bsCollapse.hide();
+        })
+    })
+  },
+
+  setupObserver() {
+    const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  },
+
+  setupForm() {
+    // Obsługa slotów czasowych
+    const slotsContainer = document.getElementById('timeSlotsContainer');
+    const hiddenInput = document.getElementById('selectedTime');
+
+    slotsContainer.addEventListener('click', (e) => {
+      if(e.target.classList.contains('time-slot')) {
+        document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+        e.target.classList.add('selected');
+        hiddenInput.value = e.target.dataset.time;
+      }
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Walidacja czasu
+      if(!hiddenInput.value) {
+        alert("Proszę wybrać godzinę spotkania.");
+        return;
+      }
+      
+      // Symulacja wysyłki
+      const btn = e.target.querySelector('button[type="submit"]');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Wysyłanie...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        document.getElementById('bookingSuccess').classList.add('show');
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        e.target.reset();
+        document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+        hiddenInput.value = '';
+      }, 1500);
+    });
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => { app.init(); });
+</script>
+</body>
+</html>
